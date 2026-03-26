@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Teacher": {
+      "title": "Teacher Profile",
+      "description": "Profile of the tuition teacher.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Details of a student enrolled in tuition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "name": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "class": { "type": "string" },
+        "subject": { "type": "string" },
+        "monthlyFee": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "feeCollectedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "name", "parentPhone", "monthlyFee"]
+    },
+    "Payment": {
+      "title": "Payment Record",
+      "description": "Record of a fee payment made by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "amount": { "type": "number" },
+        "month": { "type": "string", "description": "Month for which fee is paid (e.g., '2023-10')" },
+        "date": { "type": "string", "format": "date-time" },
+        "method": { "type": "string", "enum": ["Cash", "UPI", "Bank Transfer"] }
+      },
+      "required": ["studentId", "teacherUid", "amount", "month", "date"]
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherUid}": {
+      "schema": "Teacher",
+      "description": "Teacher profile documents."
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Student records."
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payment history records."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Tuition Manager Pro",
+  "description": "A comprehensive PWA for tuition teachers to manage students, track fees, and send automated WhatsApp reminders.",
+  "requestFramePermissions": []
+}

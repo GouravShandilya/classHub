@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap');
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #3994ef;
+  --color-background-light: #f6f7f8;
+  --color-background-dark: #101922;
+}
+
+body {
+  @apply bg-background-light dark:bg-background-dark text-[#111418] dark:text-white;
+}

@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.teacherUid;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email']) &&
+             data.uid is string &&
+             data.email is string;
+    }
+
+    function isValidStudent(data) {
+      return data.keys().hasAll(['teacherUid', 'name', 'parentPhone', 'monthlyFee']) &&
+             data.teacherUid == request.auth.uid &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.parentPhone is string && data.parentPhone.size() >= 10 &&
+             data.monthlyFee is number && data.monthlyFee >= 0;
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll(['studentId', 'teacherUid', 'amount', 'month', 'date']) &&
+             data.teacherUid == request.auth.uid &&
+             data.studentId is string &&
+             data.amount is number && data.amount >= 0 &&
+             data.month is string &&
+             data.date is string;
+    }
+
+    // Rules
+    match /teachers/{teacherUid} {
+      allow read: if isAuthenticated();
+      allow create: if isOwner(teacherUid) && isValidUser(request.resource.data);
+      allow update: if isOwner(teacherUid) && isValidUser(request.resource.data);
+    }
+
+    match /students/{studentId} {
+      allow read: if isAuthenticated() && (resource == null || resource.data.teacherUid == request.auth.uid);
+      allow create: if isAuthenticated() && isValidStudent(request.resource.data);
+      allow update: if isAuthenticated() && isDocOwner() && isValidStudent(request.resource.data);
+      allow delete: if isAuthenticated() && isDocOwner();
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isAuthenticated() && (resource == null || resource.data.teacherUid == request.auth.uid);
+      allow create: if isAuthenticated() && isValidPayment(request.resource.data);
+      allow update: if isAuthenticated() && isDocOwner() && isValidPayment(request.resource.data);
+      allow delete: if isAuthenticated() && isDocOwner();
+    }
+  }
+}
