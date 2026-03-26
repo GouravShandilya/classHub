@@ -11,8 +11,8 @@ export default defineConfig(({mode}) => {
   registerType: 'autoUpdate',
   includeAssets: ['favicon.svg', 'robots.txt'],
   manifest:{
-    name:"React-vite-app",
-    short_name:"react-vite-app",
+    name:"Class Manager",
+    short_name:"Class Manager",
     description:"I am a simple vite app",
     icons:[{
       src: '/pwa-192x192.png',
