@@ -1,8 +1,4 @@
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-## Run Locally
+ClassHub a student joining and fee management web app
 
 **Prerequisites:** Node.js
 
